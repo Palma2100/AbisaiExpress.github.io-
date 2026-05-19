@@ -4,414 +4,662 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Súper Delivery - Tu Pedido al Instante</title>
-    <!-- Tailwind CSS para Estilos Modernos -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Iconos FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>FOLKAFE | Menú Tex-Mex</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
-        /* Animaciones para transiciones fluidas */
-        .cart-transition {
-            transition: transform 0.3s ease-in-out;
+        :root {
+            --primary: #a11d21;
+            --primary-dark: #7a1417;
+            --secondary: #f39233;
+            --whatsapp: #25D366;
+            --instagram: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-main: #1d1d1f;
+            --text-muted: #636e72;
+            --shadow: 0 10px 30px rgba(0,0,0,0.05);
+            --radius: 18px;
         }
-        /* Ocultar barra de scroll pero mantener funcionalidad */
-        .no-scrollbar::-webkit-scrollbar {
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background: var(--bg);
+            color: var(--text-main);
+            padding-bottom: 120px;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ffffff 0%, #fff5f5 100%);
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 5px solid var(--primary);
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .header-title h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            color: var(--primary);
+            font-weight: 800;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        header p {
+            margin: 10px auto 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            max-width: 350px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h2 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--primary);
+            margin: 40px 0 20px;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        h2::after {
+            content: "";
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to right, #eee, transparent);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.03);
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .card:active {
+            transform: scale(0.98);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            background: radial-gradient(circle, #ffffff, #f9f9f9);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--secondary);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            z-index: 10;
+        }
+
+        .card-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card h3 {
+            margin: 0 0 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .card p {
+            margin: 0 0 15px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            flex-grow: 1;
+        }
+
+        .price-tag {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f1f2f6;
+            padding: 5px;
+            border-radius: 14px;
+        }
+
+        .btn-qty {
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 10px;
+            background: white;
+            color: var(--text-main);
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .btn-qty.plus {
+            background: var(--primary);
+            color: white;
+        }
+
+        .qty-display {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .btn-add-initial {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 14px;
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(161, 29, 33, 0.2);
+            transition: background 0.2s;
+        }
+
+        .social-section {
+            margin-top: 50px;
+            text-align: center;
+            padding: 30px 20px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .social-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn-social {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .btn-instagram { background: var(--instagram); }
+        .btn-location { background: #4285F4; }
+
+        .cart-status {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(150px);
+            width: calc(100% - 40px);
+            max-width: 450px;
+            background: var(--text-main);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .cart-status.active {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .cart-btn-send {
+            background: var(--whatsapp);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+        }
+
+        #order-modal {
             display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
         }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
+
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 25px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .btn-confirm {
+            background: var(--whatsapp);
+            color: white;
+            border: none;
+            padding: 16px;
+            width: 100%;
+            border-radius: 14px;
+            font-weight: 700;
+            margin-top: 20px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-close-modal {
+            background: #f1f2f6;
+            margin-top: 10px;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 14px;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+<body>
 
-    <!-- CABECERA DE LA APP -->
-    <header class="bg-white border-b border-slate-100 sticky top-0 z-40 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-3 cursor-pointer" onclick="showStoresView()">
-                <div class="w-10 h-10 bg-red-500 rounded-2xl flex items-center justify-center text-white shadow-md shadow-red-500/30">
-                    <i class="fa-solid fa-bolt text-lg"></i>
-                </div>
-                <div>
-                    <h1 class="font-black text-xl tracking-tight text-slate-900">Rapidito</h1>
-                    <p class="text-[10px] text-slate-400 font-bold tracking-widest uppercase">Delivery Express</p>
+<header>
+    <div class="header-title">
+        <h1><span>🍔</span> FOLKAFE</h1>
+    </div>
+    <p>Auténtico sabor Tex-Mex hasta tu puerta. Selecciona tus favoritos abajo.</p>
+</header>
+
+<div class="container">
+    
+    <!-- ENTRADAS -->
+    <h2>Entradas</h2>
+    <div class="menu-grid">
+        <div class="card" data-id="1" data-name="Nachos Grande" data-price="5.00">
+            <div class="badge">🔥 Popular</div>
+            <div class="card-img">🌮</div>
+            <div class="card-content">
+                <h3>Nachos Grande</h3>
+                <p>Chilli con carne artesanal, mix de quesos fundidos y guacamole fresco.</p>
+                <div class="price-tag">$5.00</div>
+                <div id="ui-1">
+                    <button class="btn-add-initial" onclick="updateCart(1, 1)">Agregar al pedido</button>
                 </div>
             </div>
-
-            <!-- Botón del Carrito en Cabecera (Mobile/Desktop) -->
-            <button id="openCart" class="relative bg-slate-100 hover:bg-slate-200 transition p-3 rounded-2xl flex items-center gap-2">
-                <i class="fa-solid fa-basket-shopping text-slate-700 text-lg"></i>
-                <span id="cartCountBadge" class="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white hidden">0</span>
-                <span class="hidden md:inline font-bold text-sm text-slate-700">Mi Carrito</span>
-            </button>
         </div>
-    </header>
 
-    <!-- CONTENIDO PRINCIPAL -->
-    <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full">
+        <div class="card" data-id="2" data-name="Folk Chilli Fries" data-price="5.00">
+            <div class="card-img">🍟</div>
+            <div class="card-content">
+                <h3>Folk Chilli Fries</h3>
+                <p>Papas crujientes con chilli carne, salsa de tomate de la casa y queso.</p>
+                <div class="price-tag">$5.00</div>
+                <div id="ui-2">
+                    <button class="btn-add-initial" onclick="updateCart(2, 1)">Agregar al pedido</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HAMBURGUESAS -->
+    <h2>Hamburguesas</h2>
+    <div class="menu-grid">
+        <div class="card" data-id="3" data-name="Folk Timer Burguer" data-price="5.00">
+            <div class="card-img">🍔</div>
+            <div class="card-content">
+                <h3>Folk Timer Burguer</h3>
+                <p>Carne 100% res, lechuga, tomate, tocino, queso y papas fritas.</p>
+                <div class="price-tag">$5.00</div>
+                <div id="ui-3">
+                    <button class="btn-add-initial" onclick="updateCart(3, 1)">Agregar al pedido</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-id="4" data-name="Big Mouth Burger" data-price="8.00">
+            <div class="badge">Top</div>
+            <div class="card-img">🥓</div>
+            <div class="card-content">
+                <h3>Big Mouth Burguer</h3>
+                <p>Doble carne, extra cheddar, doble tocino ahumado y salsa secreta.</p>
+                <div class="price-tag">$8.00</div>
+                <div id="ui-4">
+                    <button class="btn-add-initial" onclick="updateCart(4, 1)">Agregar al pedido</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-id="5" data-name="JACK DANIEL´S Burguer" data-price="7.00">
+            <div class="badge">Favorita</div>
+            <div class="card-img">🥃</div>
+            <div class="card-content">
+                <h3>JACK DANIEL´S Burguer</h3>
+                <p>Carne al grill, con salsa Jack Daniel´s, queso cheddar, tocino ahumado y salsa secreta.</p>
+                <div class="price-tag">$7.00</div>
+                <div id="ui-5">
+                    <button class="btn-add-initial" onclick="updateCart(5, 1)">Agregar al pedido</button>
+                </div>
+            </div>
+        </div>
         
-        <!-- SECCIÓN 1: CATEGORÍAS -->
-        <section id="categoriesSection" class="mb-8">
-            <h2 class="text-xs font-bold text-slate-400 tracking-wider uppercase mb-3">¿Qué necesitas hoy?</h2>
-            <div class="flex gap-3 overflow-x-auto pb-2 no-scrollbar">
-                <button onclick="filterCategory('Todos')" class="category-btn active px-5 py-3 rounded-2xl bg-red-500 text-white font-bold text-sm flex items-center gap-2 whitespace-nowrap shadow-lg shadow-red-500/20 transition">
-                    <i class="fa-solid fa-border-all"></i> Todos
-                </button>
-                <button onclick="filterCategory('Restaurantes')" class="category-btn px-5 py-3 rounded-2xl bg-white hover:bg-slate-100 text-slate-600 font-semibold text-sm flex items-center gap-2 whitespace-nowrap border border-slate-100 transition">
-                    <i class="fa-solid fa-utensils"></i> Restaurantes
-                </button>
-                <button onclick="filterCategory('Farmacias')" class="category-btn px-5 py-3 rounded-2xl bg-white hover:bg-slate-100 text-slate-600 font-semibold text-sm flex items-center gap-2 whitespace-nowrap border border-slate-100 transition">
-                    <i class="fa-solid fa-capsules"></i> Farmacias
-                </button>
-                <button onclick="filterCategory('Supermercados')" class="category-btn px-5 py-3 rounded-2xl bg-white hover:bg-slate-100 text-slate-600 font-semibold text-sm flex items-center gap-2 whitespace-nowrap border border-slate-100 transition">
-                    <i class="fa-solid fa-shop"></i> Supermercados
-                </button>
-                <button onclick="filterCategory('Postres')" class="category-btn px-5 py-3 rounded-2xl bg-white hover:bg-slate-100 text-slate-600 font-semibold text-sm flex items-center gap-2 whitespace-nowrap border border-slate-100 transition">
-                    <i class="fa-solid fa-ice-cream"></i> Postres
-                </button>
-            </div>
-        </section>
-
-        <!-- SECCIÓN 2: TIENDAS DISPONIBLES -->
-        <section id="storesView" class="block">
-            <h2 id="storesTitle" class="text-xl font-black text-slate-900 mb-4">Tiendas Destacadas</h2>
-            <div id="storesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Se inyecta dinámicamente con JS -->
-            </div>
-        </section>
-
-        <!-- SECCIÓN 3: DETALLE DE TIENDA Y PRODUCTOS -->
-        <section id="productsView" class="hidden">
-            <!-- Botón de retorno -->
-            <button onclick="showStoresView()" class="mb-6 flex items-center gap-2 text-slate-500 hover:text-slate-900 transition font-bold text-sm">
-                <i class="fa-solid fa-arrow-left"></i> Volver a tiendas
-            </button>
-            
-            <!-- Banner de Tienda -->
-            <div id="storeHeaderBanner" class="relative rounded-3xl overflow-hidden h-48 md:h-64 mb-8">
-                <img id="storeBannerImg" class="w-full h-full object-cover" src="" alt="Banner">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex flex-col justify-end p-6 md:p-8">
-                    <span id="storeTag" class="bg-red-500 text-white text-xs font-black uppercase px-3 py-1 rounded-full w-max mb-2">Categoría</span>
-                    <h2 id="storeHeaderName" class="text-2xl md:text-4xl font-black text-white">Nombre Tienda</h2>
-                    <div class="flex items-center gap-4 text-white/90 text-xs md:text-sm mt-2 font-semibold">
-                        <span><i class="fa-solid fa-star text-amber-400"></i> <span id="storeHeaderRating">4.9</span></span>
-                        <span><i class="fa-solid fa-clock text-red-400"></i> <span id="storeHeaderTime">20 min</span></span>
-                        <span><i class="fa-solid fa-truck text-emerald-400"></i> Envío $2.50</span>
-                    </div>
+        <div class="card" data-id="6" data-name="TEX-MEX Burguer" data-price="7.00">
+            <div class="card-img">🇲🇽</div>
+            <div class="card-content">
+                <h3>TEX-MEX Burguer</h3>
+                <p>Carne al grill, queso cheddar, tocino ahumado, cebolla salteada, frijoles negros, aguacate y salsa secreta.</p>
+                <div class="price-tag">$7.00</div>
+                <div id="ui-6">
+                    <button class="btn-add-initial" onclick="updateCart(6, 1)">Agregar al pedido</button>
                 </div>
             </div>
-
-            <!-- Listado de Productos -->
-            <h3 class="text-xl font-black text-slate-900 mb-6">Productos Disponibles</h3>
-            <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Se inyecta dinámicamente -->
-            </div>
-        </section>
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="bg-white border-t border-slate-100 py-6 mt-12">
-        <div class="max-w-7xl mx-auto px-4 text-center text-slate-400 text-xs">
-            <p>&copy; 2026 Rapidito Delivery. Todos los derechos reservados.</p>
         </div>
-    </footer>
-
-    <!-- CARRITO SIDEBAR (COMPLEMENTADO DEL CÓDIGO PROPORCIONADO) -->
-    <aside id="cartSidebar" class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-white z-[100] shadow-2xl flex flex-col cart-transition translate-x-full">
-        <div class="p-6 border-b border-slate-100 flex items-center justify-between">
-            <div>
-                <h3 class="text-2xl font-black text-slate-900">Tu carrito</h3>
-                <p class="text-sm text-slate-500 mt-1">Resumen del pedido</p>
+        
+        <div class="card" data-id="7" data-name="La Patrona Burguer" data-price="10.00">
+            <div class="badge">Premium</div>
+            <div class="card-img">👑</div>
+            <div class="card-content">
+                <h3>La Patrona Burguer</h3>
+                <p>Carne al grill, lomo de res al BBQ, baño de cheddar, tocino y salsa secreta.</p>
+                <div class="price-tag">$10.00</div>
+                <div id="ui-7">
+                    <button class="btn-add-initial" onclick="updateCart(7, 1)">Agregar al pedido</button>
+                </div>
             </div>
-            <button id="closeCart" class="w-12 h-12 rounded-2xl bg-slate-100 hover:bg-slate-200 transition flex items-center justify-center text-slate-600">
-                <i class="fa-solid fa-xmark text-lg"></i>
-            </button>
-        </div>
-
-        <!-- Contenedor de artículos -->
-        <div id="cartItems" class="flex-1 overflow-y-auto p-6 space-y-4">
-            <!-- Dinámico desde JS -->
-        </div>
-
-        <!-- Bloque de cálculo y Checkout -->
-        <div class="border-t border-slate-200 p-6 bg-slate-50">
-            <div class="flex items-center justify-between mb-3">
-                <span class="text-slate-500 font-medium">Subtotal</span>
-                <span id="subtotal" class="font-bold text-slate-900">$0.00</span>
-            </div>
-            <div class="flex items-center justify-between mb-3">
-                <span class="text-slate-500 font-medium">Envío</span>
-                <span id="shippingCost" class="font-bold text-slate-900">$2.50</span>
-            </div>
-            <div class="flex items-center justify-between text-xl font-black mb-6">
-                <span>Total</span>
-                <span id="total" class="text-red-500">$0.00</span>
-            </div>
-            <button id="checkoutButton" class="w-full bg-red-500 hover:bg-red-600 active:scale-[0.98] transition-all text-white font-bold py-4 rounded-2xl shadow-lg shadow-red-500/20 flex items-center justify-center gap-2">
-                <i class="fa-solid fa-receipt"></i> Finalizar pedido
-            </button>
-        </div>
-    </aside>
-
-    <!-- OVERLAY -->
-    <div id="overlay" class="hidden fixed inset-0 bg-black/50 z-50 transition-opacity duration-300"></div>
-
-    <!-- ALERT / TOAST COMPONENTE -->
-    <div id="alertBox" class="hidden fixed top-5 right-5 z-[200] bg-slate-900 text-white px-6 py-4 rounded-2xl shadow-2xl font-semibold flex items-center gap-3 transition-all transform scale-90 translate-y-[-10px] duration-300">
-        <!-- Contenido inyectado dinámicamente -->
-    </div>
-
-    <!-- MODAL DE ÉXITO POST-COMPRA -->
-    <div id="successModal" class="hidden fixed inset-0 bg-black/60 z-[300] flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl transform scale-95 transition-all">
-            <div class="w-20 h-20 bg-emerald-100 text-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6">
-                <i class="fa-solid fa-check text-4xl"></i>
-            </div>
-            <h4 class="text-2xl font-black text-slate-900 mb-2">¡Pedido Recibido!</h4>
-            <p class="text-slate-500 text-sm mb-6">Estamos preparando tu comida. El repartidor llegará en unos minutos.</p>
-            <button onclick="closeSuccessModal()" class="w-full bg-slate-950 hover:bg-slate-900 text-white font-bold py-3.5 rounded-2xl transition">
-                Genial, seguir navegando
-            </button>
         </div>
     </div>
 
+    <!-- BEBIDAS -->
+    <h2>Bebidas y Frappes</h2>
+    <div class="menu-grid">
+        <div class="card" data-id="8" data-name="Limonada Natural" data-price="2.00">
+            <div class="card-img">🍋</div>
+            <div class="card-content">
+                <h3>Limonada Mix Natural</h3>
+                <p>Refrescante limonada natural recién exprimida.</p>
+                <div class="price-tag">$2.00</div>
+                <div id="ui-8">
+                    <button class="btn-add-initial" onclick="updateCart(8, 1)">Agregar al pedido</button>
+                </div>
+            </div>
+        </div>
 
-    <script>
-        // BASE DE DATOS COMPLETA DE TIENDAS Y PRODUCTOS
-        const stores = [
-            {
-                id: 1,
-                name: 'Burger House',
-                category: 'Restaurantes',
-                rating: 4.9,
-                time: 20,
-                image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1200&auto=format&fit=crop',
-                products: [
-                    {
-                        id: 101,
-                        name: 'Hamburguesa Especial',
-                        price: 7.50,
-                        desc: 'Carne premium de res, queso cheddar fundido, tocino crujiente, lechuga, tomate y salsa secreta de la casa.'
-                    },
-                    {
-                        id: 102,
-                        name: 'Papas Grandes rústicas',
-                        price: 3.50,
-                        desc: 'Papas cortadas a mano sazonadas con sal marina y pimentón ahumado.'
-                    },
-                    {
-                        id: 103,
-                        name: 'Aros de Cebolla crujientes',
-                        price: 4.25,
-                        desc: 'Deliciosos aros de cebolla rebozados y acompañados de salsa BBQ artesanal.'
-                    }
-                ]
-            },
-            {
-                id: 2,
-                name: 'Farmacia Central',
-                category: 'Farmacias',
-                rating: 4.7,
-                time: 15,
-                image: 'https://images.unsplash.com/photo-1586015555751-63bb77f4322a?q=80&w=1200&auto=format&fit=crop',
-                products: [
-                    {
-                        id: 201,
-                        name: 'Paracetamol 500mg (10 Tab)',
-                        price: 1.20,
-                        desc: 'Eficaz analgésico e antipirético indicado para el alivio del dolor y la fiebre.'
-                    },
-                    {
-                        id: 202,
-                        name: 'Suero de Rehidratación sabor Coco',
-                        price: 1.80,
-                        desc: 'Solución electrolítica ideal para reponer líquidos perdidos rápidamente.'
-                    },
-                    {
-                        id: 203,
-                        name: 'Protector Solar FPS 50+',
-                        price: 14.90,
-                        desc: 'Fórmula ligera y resistente al agua para proteger tu piel del sol.'
-                    }
-                ]
-            },
-            {
-                id: 3,
-                name: 'Súper Don Pepe',
-                category: 'Supermercados',
-                rating: 4.8,
-                time: 35,
-                image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1200&auto=format&fit=crop',
-                products: [
-                    {
-                        id: 301,
-                        name: 'Leche Entera Premium (1L)',
-                        price: 1.10,
-                        desc: 'Leche de vaca pasteurizada enriquecida con vitaminas A y D.'
-                    },
-                    {
-                        id: 302,
-                        name: 'Pan Tajado Integral',
-                        price: 2.30,
-                        desc: 'Pan multigrano rico en fibra, sin colorantes artificiales.'
-                    },
-                    {
-                        id: 303,
-                        name: 'Café Tostado y Molido 250g',
-                        price: 4.50,
-                        desc: 'Granos seleccionados artesanalmente con aroma intenso.'
-                    }
-                ]
-            },
-            {
-                id: 4,
-                name: 'Cacao & Dulce',
-                category: 'Postres',
-                rating: 4.9,
-                time: 15,
-                image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=1200&auto=format&fit=crop',
-                products: [
-                    {
-                        id: 401,
-                        name: 'Porción Torta de Fudge',
-                        price: 4.50,
-                        desc: 'Torta húmeda de puro chocolate rellena y cubierta con abundante fudge.'
-                    },
-                    {
-                        id: 402,
-                        name: 'Caja de Macarons Surtidos (x6)',
-                        price: 8.50,
-                        desc: 'Exquisitos macarons franceses de vainilla, pistacho, fresa y chocolate.'
-                    }
-                ]
-            }
-        ];
+        <div class="card" data-id="9" data-name="Limonada Pink" data-price="2.00">
+            <div class="card-img">🌸</div>
+            <div class="card-content">
+                <h3>Limonada Mix Pink</h3>
+                <p>Refrescante limonada Pink con un toque especial.</p>
+                <div class="price-tag">$2.00</div>
+                <div id="ui-9">
+                    <button class="btn-add-initial" onclick="updateCart(9, 1)">Agregar al pedido</button>
+                </div>
+            </div>
+        </div>
 
-        // ESTADO DE LA APLICACIÓN
-        let cart = [];
-        let selectedStore = null;
-        let activeCategory = 'Todos';
+        <div class="card" data-id="10" data-name="Limonada Blue" data-price="3.00">
+            <div class="card-img">💎</div>
+            <div class="card-content">
+                <h3>Limonada Mix Blue</h3>
+                <p>Refrescante limonada Blue intensa.</p>
+                <div class="price-tag">$3.00</div>
+                <div id="ui-10">
+                    <button class="btn-add-initial" onclick="updateCart(10, 1)">Agregar al pedido</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card" data-id="11" data-name="Frappé Oreo" data-price="3.50">
+            <div class="card-img">🍪</div>
+            <div class="card-content">
+                <h3>Frappé Oreo</h3>
+                <p>Delicioso granizado con trozos de galleta Oreo y crema.</p>
+                <div class="price-tag">$3.50</div>
+                <div id="ui-11">
+                    <button class="btn-add-initial" onclick="updateCart(11, 1)">Agregar al pedido</button>
+                </div>
+            </div>
+        </div>
 
-        // ELEMENTOS DOM
-        const storesGrid = document.getElementById('storesGrid');
-        const storesView = document.getElementById('storesView');
-        const productsView = document.getElementById('productsView');
-        const productsGrid = document.getElementById('productsGrid');
-        const storesTitle = document.getElementById('storesTitle');
-        const cartSidebar = document.getElementById('cartSidebar');
-        const overlay = document.getElementById('overlay');
-        const cartItemsContainer = document.getElementById('cartItems');
-        const subtotalEl = document.getElementById('subtotal');
-        const totalEl = document.getElementById('total');
-        const cartCountBadge = document.getElementById('cartCountBadge');
-        const alertBox = document.getElementById('alertBox');
-        const successModal = document.getElementById('successModal');
+        <div class="card" data-id="12" data-name="Cappuccino Frappé" data-price="3.50">
+            <div class="card-img">☕</div>
+            <div class="card-content">
+                <h3>Cappuccino Frappé</h3>
+                <p>Delicioso granizado con base de café premium y leche.</p>
+                <div class="price-tag">$3.50</div>
+                <div id="ui-12">
+                    <button class="btn-add-initial" onclick="updateCart(12, 1)">Agregar al pedido</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Redes Sociales -->
+    <div class="social-section">
+        <h3>¡Síguenos y visítanos! ⚡</h3>
+        <div class="social-buttons">
+            <!-- DIRECCIÓN CORREGIDA: folkafe.la -->
+            <a href="https://www.instagram.com/folkafe.la" 
+               target="_blank" 
+               rel="noopener noreferrer" 
+               class="btn-social btn-instagram">
+                <span>📸</span> Instagram
+            </a>
+            <a href="https://maps.app.goo.gl/uXv7fJ2C9v9D8H7L9" 
+               target="_blank" 
+               rel="noopener noreferrer" 
+               class="btn-social btn-location">
+                <span>📍</span> Cómo llegar
+            </a>
+        </div>
+    </div>
+</div>
 
-        // BOTONES DE ACCIÓN DEL DOM
-        const openCartBtn = document.getElementById('openCart');
-        const closeCartBtn = document.getElementById('closeCart');
-        const checkoutButton = document.getElementById('checkoutButton');
+<!-- Carrito Flotante -->
+<div class="cart-status" id="cart-btn">
+    <div>
+        <div style="font-size: 0.8rem; opacity: 0.8;">Tu Pedido</div>
+        <div id="cart-total" style="font-size: 1.1rem; font-weight: 700;">$0.00</div>
+    </div>
+    <button class="cart-btn-send" onclick="showSummary()">
+        Ver Resumen ➔
+    </button>
+</div>
 
-        // GESTIÓN DE TIENDAS Y RENDERS
-        function initApp() {
-            renderStores();
+<!-- Modal -->
+<div id="order-modal">
+    <div class="modal-content">
+        <h4 style="margin-top: 0; font-size: 1.3rem;">Resumen del Pedido</h4>
+        <div id="order-list" style="text-align: left; margin: 15px 0; max-height: 300px; overflow-y: auto; padding: 5px;">
+        </div>
+        <button class="btn-confirm" onclick="sendToWhatsApp()">Confirmar y Enviar</button>
+        <button class="btn-close-modal" onclick="closeModal()">Seguir Comprando</button>
+    </div>
+</div>
+
+<footer>
+    <p>© 2024 FOLKAFE | Quito, Ecuador</p>
+</footer>
+
+<script>
+    let cart = {};
+    const PHONE_NUMBER = "593984592931";
+
+    function updateCart(id, change) {
+        const card = document.querySelector(`.card[data-id="${id}"]`);
+        const name = card.getAttribute('data-name');
+        const price = parseFloat(card.getAttribute('data-price'));
+
+        if (!cart[id]) {
+            cart[id] = { name, price, qty: 0 };
         }
 
-        function renderStores() {
-            storesGrid.innerHTML = '';
-            
-            const filteredStores = activeCategory === 'Todos' 
-                ? stores 
-                : stores.filter(s => s.category === activeCategory);
+        cart[id].qty += change;
 
-            if (filteredStores.length === 0) {
-                storesGrid.innerHTML = `
-                    <div class="col-span-full py-12 text-center text-slate-400">
-                        <i class="fa-solid fa-store-slash text-4xl mb-3"></i>
-                        <p class="font-medium">No se encontraron tiendas en esta categoría.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            filteredStores.forEach(store => {
-                const card = document.createElement('div');
-                card.className = "bg-white rounded-3xl overflow-hidden border border-slate-100 hover:shadow-xl hover:scale-[1.02] transition-all duration-300 cursor-pointer flex flex-col h-full";
-                card.onclick = () => showStoreDetails(store);
-                
-                card.innerHTML = `
-                    <div class="relative h-44 overflow-hidden bg-slate-100">
-                        <img class="w-full h-full object-cover" src="${store.image}" alt="${store.name}" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600'">
-                        <span class="absolute top-4 left-4 bg-white/95 backdrop-blur-md text-slate-800 font-bold text-xs py-1.5 px-3.5 rounded-full shadow-sm">
-                            ${store.category}
-                        </span>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-black text-lg text-slate-950">${store.name}</h3>
-                            <p class="text-xs text-slate-400 mt-1">${store.products.length} productos disponibles</p>
-                        </div>
-                        <div class="flex items-center justify-between text-xs font-bold text-slate-600 mt-4 pt-4 border-t border-slate-50">
-                            <span class="flex items-center gap-1">
-                                <i class="fa-solid fa-star text-amber-400"></i> ${store.rating}
-                            </span>
-                            <span class="flex items-center gap-1">
-                                <i class="fa-solid fa-clock text-red-500"></i> ${store.time} min
-                            </span>
-                            <span class="text-emerald-600">Envío $2.50</span>
-                        </div>
-                    </div>
-                `;
-                storesGrid.appendChild(card);
-            });
+        if (cart[id].qty <= 0) {
+            delete cart[id];
         }
 
-        // CONTROL DE CATEGORÍAS
-        function filterCategory(category) {
-            activeCategory = category;
-            
-            // Actualizar interfaz de botones de categoría
-            const buttons = document.querySelectorAll('.category-btn');
-            buttons.forEach(btn => {
-                if (btn.innerText.includes(category)) {
-                    btn.classList.remove('bg-white', 'text-slate-600', 'border-slate-100');
-                    btn.classList.add('bg-red-500', 'text-white', 'shadow-lg', 'shadow-red-500/20');
-                } else {
-                    btn.classList.add('bg-white', 'text-slate-600', 'border-slate-100');
-                    btn.classList.remove('bg-red-500', 'text-white', 'shadow-lg', 'shadow-red-500/20');
-                }
-            });
+        renderItemControls(id);
+        updateGlobalCartUI();
+    }
 
-            // Si está visualizando detalles de productos, volver a la lista principal
-            showStoresView();
-            storesTitle.innerText = category === 'Todos' ? 'Tiendas Destacadas' : `Tiendas: ${category}`;
-            renderStores();
+    function renderItemControls(id) {
+        const container = document.getElementById(`ui-${id}`);
+        const item = cart[id];
+
+        if (!item || item.qty <= 0) {
+            container.innerHTML = `<button class="btn-add-initial" onclick="updateCart(${id}, 1)">Agregar al pedido</button>`;
+        } else {
+            container.innerHTML = `
+                <div class="controls">
+                    <button class="btn-qty" onclick="updateCart(${id}, -1)">-</button>
+                    <span class="qty-display">${item.qty}</span>
+                    <button class="btn-qty plus" onclick="updateCart(${id}, 1)">+</button>
+                </div>
+            `;
+        }
+    }
+
+    function updateGlobalCartUI() {
+        let totalItems = 0;
+        let totalPrice = 0;
+
+        for (const id in cart) {
+            totalItems += cart[id].qty;
+            totalPrice += cart[id].price * cart[id].qty;
         }
 
-        // DETALLE DE TIENDA ESPECÍFICA
-        function showStoreDetails(store) {
-            selectedStore = store;
-            document.getElementById('categoriesSection').classList.add('hidden');
-            storesView.classList.add('hidden');
-            productsView.classList.remove('hidden');
+        const cartBtn = document.getElementById('cart-btn');
+        const cartTotal = document.getElementById('cart-total');
 
-            // Actualizar cabecera de la tienda
-            document.getElementById('storeBannerImg').src = store.image;
-            document.getElementById('storeBannerImg').alt = store.name;
-            document.getElementById('storeTag').innerText = store.category;
-            document.getElementById('storeHeaderName').innerText = store.name;
-            document.getElementById('storeHeaderRating').innerText = store.rating;
-            document.getElementById('storeHeaderTime').innerText = `${store.time} min`;
+        if (totalItems > 0) {
+            cartBtn.classList.add('active');
+            cartTotal.innerText = `$${totalPrice.toFixed(2)}`;
+        } else {
+            cartBtn.classList.remove('active');
+        }
+    }
 
-            // Cargar productos
-            renderProducts(store.products);
+    function showSummary() {
+        const modal = document.getElementById('order-modal');
+        const listContainer = document.getElementById('order-list');
+        listContainer.innerHTML = '';
+
+        let total = 0;
+        for (const id in cart) {
+            const item = cart[id];
+            const sub = item.price * item.qty;
+            total += sub;
+            listContainer.innerHTML += `
+                <div style="display:flex; justify-content:space-between; margin-bottom:12px; border-bottom:1px solid #f0f0f0; padding-bottom:8px;">
+                    <span><span style="color:#a11d21; font-weight:700;">${item.qty}x</span> ${item.name}</span>
+                    <span style="font-weight:600;">$${sub.toFixed(2)}</span>
+                </div>
+            `;
+        }
+        listContainer.innerHTML += `<div style="text-align:right; font-weight:800; margin-top:15px; font-size:1.3rem; color:#a11d21;">Total: $${total.toFixed(2)}</div>`;
+        
+        modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('order-modal').style.display = 'none';
+    }
+
+    function sendToWhatsApp() {
+        let message = "*¡Hola FOLKAFE! Me gustaría realizar este pedido:* \n\n";
+        let total = 0;
+
+        for (const id in cart) {
+            const item = cart[id];
+            const subtotal = item.price * item.qty;
+            message += `✅ *${item.qty}x* ${item.name} ($${subtotal.toFixed(2)})\n`;
+            total += subtotal;
         }
 
-        function showStoresView() {
-            selectedStore = null;
-            document.getElementById('categoriesSection').classList.remove('hidden');
-            storesView.classList.remove('hidden');
+        message += `\n💰 *Total pedido: $${total.toFixed(2)}*`;
+        message += `\n\n📍 _Por favor, confírmenme el tiempo de entrega y métodos de pago._`;
+
+        const encodedMessage = encodeURIComponent(message);
+        window.open(`https://wa.me/${PHONE_NUMBER}?text=${encodedMessage}`, '_blank');
+    }
+
+    window.onclick = function(event) {
+        const modal = document.getElementById('order-modal');
+        if (event.target == modal) {
+            closeModal();
+        }
+    }
+</script>
+
+</body>
+</html>
+
+```
+move('hidden');
             productsView.classList.add('hidden');
         }
 
