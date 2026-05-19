@@ -379,4 +379,242 @@
                     btn.classList.add('bg-red-500', 'text-white', 'shadow-lg', 'shadow-red-500/20');
                 } else {
                     btn.classList.add('bg-white', 'text-slate-600', 'border-slate-100');
-                    btn.classList.remove('bg-red-500', 'text-white', 'shadow-lg', 'shadow-red-500/2
+                    btn.classList.remove('bg-red-500', 'text-white', 'shadow-lg', 'shadow-red-500/20');
+                }
+            });
+
+            // Si está visualizando detalles de productos, volver a la lista principal
+            showStoresView();
+            storesTitle.innerText = category === 'Todos' ? 'Tiendas Destacadas' : `Tiendas: ${category}`;
+            renderStores();
+        }
+
+        // DETALLE DE TIENDA ESPECÍFICA
+        function showStoreDetails(store) {
+            selectedStore = store;
+            document.getElementById('categoriesSection').classList.add('hidden');
+            storesView.classList.add('hidden');
+            productsView.classList.remove('hidden');
+
+            // Actualizar cabecera de la tienda
+            document.getElementById('storeBannerImg').src = store.image;
+            document.getElementById('storeBannerImg').alt = store.name;
+            document.getElementById('storeTag').innerText = store.category;
+            document.getElementById('storeHeaderName').innerText = store.name;
+            document.getElementById('storeHeaderRating').innerText = store.rating;
+            document.getElementById('storeHeaderTime').innerText = `${store.time} min`;
+
+            // Cargar productos
+            renderProducts(store.products);
+        }
+
+        function showStoresView() {
+            selectedStore = null;
+            document.getElementById('categoriesSection').classList.remove('hidden');
+            storesView.classList.remove('hidden');
+            productsView.classList.add('hidden');
+        }
+
+        function renderProducts(products) {
+            productsGrid.innerHTML = '';
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = "bg-white p-5 rounded-3xl border border-slate-100 flex flex-col justify-between hover:shadow-md transition duration-300";
+                
+                productCard.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-start gap-2">
+                            <h4 class="font-bold text-slate-900 text-base">${product.name}</h4>
+                            <span class="text-red-500 font-extrabold text-lg">$${product.price.toFixed(2)}</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2 leading-relaxed">${product.desc}</p>
+                    </div>
+                    <div class="mt-4 pt-3 flex justify-end">
+                        <button onclick="addToCart(${product.id}, '${product.name}', ${product.price})" class="bg-slate-900 hover:bg-red-500 hover:shadow-lg hover:shadow-red-500/20 text-white font-bold text-xs py-2 px-4 rounded-xl flex items-center gap-1.5 transition-all">
+                            <i class="fa-solid fa-plus"></i> Agregar al carrito
+                        </button>
+                    </div>
+                `;
+                productsGrid.appendChild(productCard);
+            });
+        }
+
+        // LÓGICA DEL CARRITO
+        function addToCart(productId, name, price) {
+            // Validar si el carrito tiene productos de otra tienda
+            if (cart.length > 0 && cart[0].storeId !== selectedStore.id) {
+                // Notificar que se cambiará de tienda
+                const confirmChange = confirm("¿Deseas vaciar tu carrito actual? Solo puedes ordenar de una tienda a la vez.");
+                if (confirmChange) {
+                    cart = [];
+                } else {
+                    return;
+                }
+            }
+
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: productId,
+                    name: name,
+                    price: price,
+                    quantity: 1,
+                    storeId: selectedStore.id,
+                    storeName: selectedStore.name
+                });
+            }
+
+            showAlert(`Agregado: ${name}`);
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function changeQuantity(productId, delta) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCartUI();
+                }
+            }
+        }
+
+        function updateCartUI() {
+            cartItemsContainer.innerHTML = '';
+            let subtotal = 0;
+            let totalItems = 0;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="flex flex-col items-center justify-center py-12 text-slate-400">
+                        <i class="fa-solid fa-basket-shopping text-5xl mb-4 text-slate-200"></i>
+                        <p class="font-medium text-slate-500">Tu carrito está vacío</p>
+                        <p class="text-xs text-slate-400 mt-1">Explora las tiendas y agrega deliciosos productos.</p>
+                    </div>
+                `;
+                subtotalEl.innerText = `$0.00`;
+                totalEl.innerText = `$0.00`;
+                cartCountBadge.classList.add('hidden');
+                return;
+            }
+
+            // Nombre de la tienda activa en el carrito
+            const storeLabel = document.createElement('div');
+            storeLabel.className = "text-xs font-black text-slate-400 uppercase tracking-widest pb-2 border-b border-slate-100 mb-4";
+            storeLabel.innerHTML = `<i class="fa-solid fa-store mr-1 text-slate-400"></i> Ordenando de: <span class="text-slate-700">${cart[0].storeName}</span>`;
+            cartItemsContainer.appendChild(storeLabel);
+
+            // Inyectar productos
+            cart.forEach(item => {
+                subtotal += item.price * item.quantity;
+                totalItems += item.quantity;
+
+                const cartItemRow = document.createElement('div');
+                cartItemRow.className = "flex items-center justify-between py-3 border-b border-slate-50";
+                
+                cartItemRow.innerHTML = `
+                    <div class="flex-1 pr-3">
+                        <h4 class="font-bold text-slate-900 text-sm">${item.name}</h4>
+                        <span class="text-xs text-red-500 font-bold">$${(item.price * item.quantity).toFixed(2)}</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="flex items-center bg-slate-100 rounded-xl overflow-hidden p-1">
+                            <button onclick="changeQuantity(${item.id}, -1)" class="w-7 h-7 hover:bg-white text-slate-600 transition rounded-lg font-bold flex items-center justify-center text-xs">-</button>
+                            <span class="w-8 text-center text-sm font-bold text-slate-800">${item.quantity}</span>
+                            <button onclick="changeQuantity(${item.id}, 1)" class="w-7 h-7 hover:bg-white text-slate-600 transition rounded-lg font-bold flex items-center justify-center text-xs">+</button>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" class="text-slate-300 hover:text-red-500 transition px-2">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(cartItemRow);
+            });
+
+            // Actualizar costos finales
+            const shipping = 2.50;
+            const total = subtotal + shipping;
+
+            subtotalEl.innerText = `$${subtotal.toFixed(2)}`;
+            totalEl.innerText = `$${total.toFixed(2)}`;
+
+            // Badge del carrito
+            cartCountBadge.innerText = totalItems;
+            cartCountBadge.classList.remove('hidden');
+        }
+
+        // COMPORTAMIENTO DEL MENÚ LATERAL DEL CARRITO (SIDEBAR)
+        function toggleCart(isOpen) {
+            if (isOpen) {
+                cartSidebar.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                cartSidebar.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        openCartBtn.addEventListener('click', () => toggleCart(true));
+        closeCartBtn.addEventListener('click', () => toggleCart(false));
+        overlay.addEventListener('click', () => toggleCart(false));
+
+        // TOASTS DE ALERTA PERSONALIZADOS (SIN ALERTS DEL NAVEGADOR)
+        function showAlert(message) {
+            alertBox.innerHTML = `
+                <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                <span>${message}</span>
+            `;
+            alertBox.classList.remove('hidden');
+            
+            // Animación de entrada
+            setTimeout(() => {
+                alertBox.classList.remove('scale-90', 'translate-y-[-10px]');
+            }, 10);
+
+            // Ocultar automáticamente
+            setTimeout(() => {
+                alertBox.classList.add('scale-90', 'translate-y-[-10px]');
+                setTimeout(() => {
+                    alertBox.classList.add('hidden');
+                }, 300);
+            }, 2500);
+        }
+
+        // LÓGICA DE CHECKOUT Y ÉXITO
+        checkoutButton.addEventListener('click', () => {
+            if (cart.length === 0) {
+                showAlert("Agrega productos antes de finalizar tu pedido.");
+                return;
+            }
+
+            // Ocultar carrito
+            toggleCart(false);
+
+            // Mostrar modal de éxito
+            successModal.classList.remove('hidden');
+            
+            // Vaciar Carrito
+            cart = [];
+            updateCartUI();
+        });
+
+        function closeSuccessModal() {
+            successModal.classList.add('hidden');
+            showStoresView();
+        }
+
+        // ARRANQUE DE LA APP
+        window.onload = initApp;
+    </script>
+</body>
+</html>
+
+```
